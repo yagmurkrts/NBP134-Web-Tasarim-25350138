@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>YAGMUR-CV</title>
+    <link rel="stylesheet" href="cv.css">
+</head>
+
+<body>
+
+<div class="baslik">
+    <h1>Merhaba, Ben YAĞMUR Z. KARATAŞ</h1>
+    <h4>Bilgisayar Programcılığı Öğrencisi</h4>
+</div>
+
+<div class="kart">
+    <h2>Hakkımda</h2>
+
+    <div class="resim-kutu">
+        <img src="img/profil-fotom.jpeg" alt="Yağmur Karataş profil fotoğrafı" class="profil">
+    </div>
+
+    <div class="kutu">
+        <p>2008 yılında <b>Gaziantep</b>'da doğdum.</p>
+        <p>Şu anda <mark>Ankara Üniversitesi</mark>'nde okuyorum.</p>
+        <p>Hayalim kendi yazılım şirketimi kurmak ve sıkça seyahat edip anı biriktirmek.</p>
+    </div>
+</div>
+
+<div class="kart">
+    <h2>Hobilerim</h2>
+    <div class="kutu">
+        <ul>
+            <li>Kitap okumak</li>
+            <li>Amatör fotoğrafçılık</li>
+            <li>Çizim yapmak</li>
+            <li>Kurutulmuş çiçeklerle anı defteri hazırlamak</li>
+        </ul>
+    </div>
+</div>
+
+<div class="kart">
+    <h2>Yetkinliklerim</h2>
+
+    <h4>Öğrendiğim Teknolojiler</h4>
+    <div class="kutu">
+        <ol>
+            <li>HTML5</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>C++</li>
+        </ol>
+    </div>
+
+    <h4>Yabancı Dil</h4>
+    <div class="kutu">
+        <ol>
+            <li>İngilizce – B1</li>
+        </ol>
+    </div>
+
+    <h4>Sertifikalar</h4>
+    <div class="kutu">
+        <ul>
+            <li>Piyano (MEB Onaylı)</li>
+        </ul>
+    </div>
+</div>
+<div class="kart">
+    <h2>Eğitim Bilgilerim</h2>
+
+    <div class="kutu">
+        <table>
+            <caption>Lise ve Üniversitem</caption>
+            <tr>
+                <th>Yıl</th>  
+                <th>Okul</th>
+                <th>Bölüm</th>
+            </tr>
+            <tr>
+                <td>2025 – Devam</td> 
+                <td>Ankara Üniversitesi</td>
+                <td>Bilgisayar Programcılığı</td>
+            </tr>
+            <tr>
+                <td>2021 – 2025</td>
+                <td>Bostancık Anadolu Lisesi</td>
+                <td>Sayısal</td>
+            </tr> 
+        </table>
+    </div>
+</div>
+<div class="kart">
+    <h2>İletişim</h2>
+    <div class="kutu">
+        <p>
+            
+            E-posta:
+            <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#sent" target="_blank">yagmurkrts303217@gmail.com</a>
+        
+        </p>
+        <p>
+            GitHub: 
+            <a href="https://github.com/yagmurkrts" target="_blank">
+                github.com/yagmurkrts
+            </a>
+        </p>
+        <p>
+    LinkedIn:
+    <a href="https://www.linkedin.com/in/ya%C4%9Fmur-karata%C5%9F-95b0363a2/" target="_blank">
+        linkedin.com/in/yagmur-karatas
+    </a>
+</p>
+<p id="mesaj">Benimle iletişime geçin! </p>
+<button class="buton" onclick="document.getElementById('mesaj').innerHTML='Teşekkürler en kısa zamanda dönüş yapacağım.'">Mesaj Gönder</button>
+ </div>
+</div>
+
+    <div class="kutu">
+        © 2026 Yağmur Zeynep KARATAŞ. Tüm hakları saklıdır.
+    </div>
+</div>
+<script>
+    
+</script>
+
+</body>
+</html>
+

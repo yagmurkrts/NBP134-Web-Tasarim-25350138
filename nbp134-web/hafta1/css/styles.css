@@ -1,0 +1,323 @@
+:root {
+  /* COLORS */
+  --color-bg: #0f172a;
+  --color-navbar: #141e32;
+  --color-text: #e5e7eb;
+  --color-muted: #9ca3af;
+  --color-accent: #6366f1;
+  --color-border: #1f2937;
+
+  /* SPACING */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* SIZES */
+  --container-max: 1200px;
+  --logo-height: 60px;
+
+  /* RADIUS */
+  --radius-md: 20px;
+  --radius-lg: 25px;
+
+  /* SHADOW */
+  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.4);
+  --shadow-navbar: 0 15px 35px rgba(20, 20, 108, 0.4);
+
+  /* TRANSITION */
+  --t-fast: 0.25s ease;
+  --t-base: 0.3s ease;
+}
+
+/* RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BASE */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* CONTAINER */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+/* HEADER */
+.site-header {
+  padding: 25px 0;
+}
+
+/* NAVBAR */
+.navbar {
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-navbar);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-navbar);
+}
+
+/* LOGO + BRAND */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+}
+
+.navbar__logo img {
+  height: var(--logo-height);
+  width: auto;
+  display: block;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-text);
+}
+
+.brand-accent {
+  color: var(--color-accent);
+}
+
+/* NAV LINKS */
+.navbar__links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar__links a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 16px;
+  transition: var(--t-base);
+}
+
+.navbar__links a:hover {
+  color: var(--color-accent);
+}
+
+.navbar__cta {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+}
+
+/* Attribute selector: PDF (navbar) */
+.navbar__links a[href$=".pdf"]::after {
+  content: " 📄";
+  font-size: 14px;
+}
+
+/* Attribute selector: external link */
+.navbar__links a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 14px;
+}
+
+/* SECTION */
+.section {
+  padding: 60px 0;
+}
+
+/* A + B (bitişik kardeş) */
+.section-title + .section-desc {
+  margin-top: 10px;
+  color: var(--color-muted);
+}
+
+/* A ~ B (genel kardeş) */
+.section-title ~ p {
+  line-height: 1.6;
+}
+
+/* GRID */
+.projects-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+/* A > B (çocuk seçici) */
+.projects-grid > .card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-navbar);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--t-fast);
+}
+
+.projects-grid > .card:hover {
+  transform: translateY(-3px);
+}
+
+/* :nth-child zebra */
+.projects-grid > .card:nth-child(even) {
+  outline: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+/* :has() (görsel olan kartları ayır) */
+.card:has(.card__image) {
+  border-left: 6px solid var(--color-accent);
+}
+
+/* CARD */
+.card__image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.card > .card__body {
+  padding: 18px;
+}
+
+.card__title {
+  font-size: 18px;
+}
+
+/* A + B */
+.card__title + .card__text {
+  margin-top: 10px;
+  color: var(--color-muted);
+}
+
+/* A ~ B */
+.card__title ~ p {
+  line-height: 1.55;
+}
+
+.card__meta {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.card__actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card__link {
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  transition: var(--t-fast);
+}
+
+.card__link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Attribute selector: https (projelerde GitHub) */
+.card__link[href^="https"]::after {
+  content: " ↗";
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+/* :hover + ::after (hover olunca yanına ok bas) */
+.card__link:hover + .hover-mark::after {
+  content: " →";
+  color: var(--color-accent);
+  font-weight: 700;
+}
+/* ABOUT SECTION */
+
+.about-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.about-card {
+  background-color: var(--color-navbar);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.about-card h3 {
+  margin-bottom: 12px;
+}
+
+.about-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.about-list li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 16px;
+}
+
+/* Küçük nokta efekti */
+.about-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container {
+    padding: 0 var(--space-lg);
+  }
+
+  .navbar {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr; /* 2 kolon -> 1 kolon */
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column; /* logo üstte, menü altta */
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .navbar__links {
+    flex-wrap: wrap; /* linkler taşarsa alta geçsin */
+    gap: var(--space-md);
+  }
+
+  .brand-name {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .card__image {
+    height: 160px;
+  }
+}
